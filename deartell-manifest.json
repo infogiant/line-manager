@@ -1,0 +1,10 @@
+{
+  "id": "quicktoken-queue",
+  "name": "QuickToken Queue",
+  "version": "1.0.0",
+  "entryUrl": "https://github.io",
+  "iconUrl": "https://github.io",
+  "category": "Productivity",
+  "allowExternalLinks": false,
+  "orientation": "portrait"
+}

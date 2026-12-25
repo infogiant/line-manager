@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>QuickToken Queue</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Simulated Deartell Chat Banner (appears when 3 away) -->
+    <div id="chat-toast" class="toast hidden">
+      <div class="toast-content">
+        <strong>Deartell Alert</strong>
+        <p id="toast-msg">Your turn is 3 visitors away!</p>
+      </div>
+      <a id="toast-chat-link" href="deartell://chat?source=quicktoken" class="toast-btn">Open Chat</a>
+    </div>
+
+    <!-- SCREEN 1: HOME (Role & Place Selection) -->
+    <section id="screen-home" class="screen active">
+      <header class="app-header">
+        <h1>QuickToken</h1>
+        <p class="subtitle">Skip the waiting line</p>
+      </header>
+
+      <div class="role-toggle">
+        <button id="tab-visitor" class="toggle-btn active" onclick="switchMode('visitor')">Book Token</button>
+        <button id="tab-admin" class="toggle-btn" onclick="openSubScreen('admin')">Staff Counter</button>
+      </div>
+
+      <div id="active-ticket-banner" class="card highlight-card hidden" onclick="openSubScreen('ticket')">
+        <div>
+          <span class="badge">Active Token</span>
+          <h3 id="banner-place">City Clinic</h3>
+          <p id="banner-status">Token #14 • 3 ahead of you</p>
+        </div>
+        <span class="arrow">→</span>
+      </div>
+
+      <h2 class="section-title">Select Location</h2>
+      <div id="place-list" class="list-container"></div>
+    </section>
+
+    <!-- SCREEN 2: BOOKING FORM -->
+    <section id="screen-book" class="screen">
+      <header class="app-header compact">
+        <h2 id="book-place-name">City Clinic</h2>
+        <p id="book-place-type" class="subtitle">Clinic • Currently Serving #10</p>
+      </header>
+
+      <div class="card">
+        <label class="label">Select Shift</label>
+        <div class="shift-grid">
+          <button type="button" class="shift-btn active" data-shift="Morning" onclick="selectShift('Morning')">
+            ☀️ Morning<br><small>8:00 AM – 1:00 PM</small>
+          </button>
+          <button type="button" class="shift-btn" data-shift="Evening" onclick="selectShift('Evening')">
+            🌙 Evening<br><small>2:00 PM – 7:00 PM</small>
+          </button>
+        </div>
+
+        <label class="label" for="visitor-name">Your Name</label>
+        <input id="visitor-name" type="text" class="input" placeholder="e.g. Aarav Sharma" />
+
+        <label class="label" for="visitor-note">Purpose / Note (Optional)</label>
+        <input id="visitor-note" type="text" class="input" placeholder="e.g. General Checkup / Cash Deposit" />
+
+        <button class="primary-btn" onclick="confirmBooking()">Get Token Number</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: LIVE TOKEN TICKET -->
+    <section id="screen-ticket" class="screen">
+      <header class="app-header compact">
+        <h2 id="ticket-place-name">City Clinic</h2>
+        <p id="ticket-shift" class="subtitle">Morning Shift</p>
+      </header>
+
+      <div class="card ticket-card">
+        <span class="badge" id="ticket-status-badge">Waiting in Queue</span>
+        <div class="token-big" id="ticket-number">#14</div>
+        <p class="visitor-label" id="ticket-visitor">Aarav Sharma</p>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <span class="stat-num" id="ticket-serving">#10</span>
+            <span class="stat-label">Now Serving</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num" id="ticket-ahead">4</span>
+            <span class="stat-label">Ahead of You</span>
+          </div>
+        </div>
+
+        <div class="notify-box">
+          <span>🔔 Chat Alert at <strong>3 away</strong></span>
+          <span class="status-pill" id="notify-state">Armed</span>
+        </div>
+      </div>
+
+      <div class="action-group">
+        <button class="secondary-btn" onclick="simulateNextTurn()">⚡ Simulate 1 Turn Moving</button>
+        <a href="deartell://chat?topic=queue_alert" class="outline-btn">Test Deartell Chat Link</a>
+        <button class="danger-link" onclick="cancelMyToken()">Cancel Token</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: STAFF COUNTER / ADMIN -->
+    <section id="screen-admin" class="screen">
+      <header class="app-header compact">
+        <h2>Staff Counter</h2>
+        <p class="subtitle">Manage live queue & call next visitor</p>
+      </header>
+
+      <div class="card">
+        <label class="label" for="admin-place-select">Counter Location</label>
+        <select id="admin-place-select" class="input" onchange="renderAdmin()"></select>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <span class="stat-num" id="admin-serving">#10</span>
+            <span class="stat-label">Serving Now</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num" id="admin-waiting">4</span>
+            <span class="stat-label">In Queue</span>
+          </div>
+        </div>
+
+        <button class="primary-btn" onclick="adminCallNext()">📢 Call Next Token</button>
+      </div>
+
+      <h3 class="section-title">Upcoming Tokens</h3>
+      <div id="admin-queue-list" class="list-container"></div>
+
+      <button class="danger-link" onclick="resetDemoData()">Reset All Demo Data</button>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
